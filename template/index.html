@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My HUD</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- The stage is a fixed 1920x1080 canvas on a transparent background; ECOHUD scales it to the browser source. -->
+  <div id="stage">
+
+    <div id="scoreboard">
+      <div class="side side-ct"><img id="ctLogo" alt="" /><span id="ctName">CT</span><b id="ctScore">0</b></div>
+      <div id="center"><span id="roundLabel"></span><span id="timer">--:--</span></div>
+      <div class="side side-t"><b id="tScore">0</b><span id="tName">T</span><img id="tLogo" alt="" /></div>
+    </div>
+
+    <div id="bomb" class="hidden"><span id="bombText"></span><b id="bombTime"></b></div>
+
+    <div class="players" id="ctPlayers"></div>
+    <div class="players right" id="tPlayers"></div>
+
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="hud.js"></script>
+</body>
+</html>

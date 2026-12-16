@@ -1,0 +1,13 @@
+{
+    "name": "My HUD",
+    "version": "1.0.0",
+    "author": "Your name",
+    "legacy": false,
+    "radar": false,
+    "killfeed": false,
+    "game": "cs2",
+    "boltobserv": {
+        "css": false,
+        "maps": false
+    }
+}

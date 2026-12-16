@@ -1,0 +1,33 @@
+:root { --accent: #d4ab55; --ct: #2f6fe4; --t: #d6303f; --panel: rgba(9, 11, 15, .85); }
+html, body { margin: 0; background: transparent; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #eef1f5; }
+#stage { position: relative; width: 1920px; height: 1080px; }
+
+/* scoreboard, top centre */
+#scoreboard { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: stretch; height: 64px; border-radius: 10px; overflow: hidden; background: var(--panel); border: 1px solid rgba(255, 255, 255, .1); }
+.side { display: flex; align-items: center; gap: 14px; padding: 0 18px; min-width: 260px; font-size: 22px; font-weight: 700; }
+.side b { font-size: 34px; }
+.side-ct { background: linear-gradient(90deg, var(--ct), transparent); }
+.side-t { background: linear-gradient(270deg, var(--t), transparent); justify-content: flex-end; }
+.side img { width: 40px; height: 40px; object-fit: contain; }
+body.no-logos .side img { display: none; }
+#center { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 150px; font-size: 13px; letter-spacing: 2px; }
+#timer { font-size: 26px; font-weight: 700; letter-spacing: 0; }
+
+/* bomb banner */
+#bomb { position: absolute; top: 100px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; align-items: center; padding: 8px 18px; border-radius: 8px; background: var(--panel); border-left: 4px solid var(--accent); font-weight: 700; }
+#bomb b { font-size: 24px; }
+.hidden { display: none !important; }
+
+/* player rows: one column per team, bottom corners */
+.players { position: absolute; left: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 6px; width: 320px; }
+.players.right { left: auto; right: 24px; }
+.p { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; column-gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--panel); border-left: 4px solid var(--ct); font-size: 15px; }
+.right .p { border-left-color: var(--t); }
+.p .n { font-weight: 700; font-size: 17px; }
+.p .v { text-align: right; font-weight: 700; font-size: 17px; }
+.p .hp { grid-column: 1 / -1; grid-row: 2; height: 4px; margin: 4px 0; background: rgba(255, 255, 255, .12); border-radius: 2px; overflow: hidden; }
+.p .hp i { display: block; height: 100%; background: var(--accent); }
+.p .kd, .p .m { grid-row: 3; font-size: 13px; opacity: .8; }
+.p .m { text-align: right; color: #7bdc7b; }
+.p.dead { opacity: .4; filter: grayscale(1); }
+.p.watched { outline: 2px solid var(--accent); }

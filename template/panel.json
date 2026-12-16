@@ -1,0 +1,11 @@
+[
+    {
+        "label": "My HUD",
+        "name": "my_hud",
+        "inputs": [
+            { "type": "checkbox", "name": "show_bomb", "label": "Show the bomb banner", "default": true },
+            { "type": "checkbox", "name": "show_logos", "label": "Show team logos in the scoreboard", "default": true },
+            { "type": "color", "name": "accent", "label": "Accent colour", "default": "#d4ab55" }
+        ]
+    }
+]
